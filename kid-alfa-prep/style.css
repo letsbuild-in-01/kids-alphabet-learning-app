@@ -1,0 +1,153 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ffecd2,
+        #fcb69f,
+        #a1ffce,
+        #faffd1
+    );
+
+    background-size:400% 400%;
+    animation:bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove{
+    0%{ background-position:left; }
+    100%{ background-position:right; }
+}
+
+.container{
+    width:360px;
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    position:relative;
+    overflow:hidden;
+    animation:cardFloat 3s infinite ease-in-out;
+}
+
+@keyframes cardFloat{
+    0%{ transform:translateY(0px); }
+    50%{ transform:translateY(-10px); }
+    100%{ transform:translateY(0px); }
+}
+
+h1{
+    color:#ff6600;
+    margin-bottom:15px;
+}
+
+#letter{
+    font-size:130px;
+    font-weight:bold;
+    color:#333;
+    margin:20px 0;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.15) rotate(5deg); }
+    100%{ transform:scale(1); }
+}
+
+#imageBox{
+    width:220px;
+    height:220px;
+    margin:auto;
+    border-radius:20px;
+    overflow:hidden;
+    display:none;
+    border:6px solid #ff6600;
+    background:white;
+
+    opacity:0;
+    transform:translateY(-20px) scale(0.9);
+    transition:all 0.6s ease;
+}
+
+#imageBox.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+#imageBox img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.btn{
+    width:100%;
+    padding:16px;
+    margin-top:16px;
+    border:none;
+    border-radius:15px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    color:white;
+}
+
+.newBtn{ background:#4CAF50; }
+.showBtn{ background:#ff6600; }
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+.btn:active{
+    transform:scale(0.95);
+}
+
+.spark{
+    position:fixed;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#00ff99;
+    pointer-events:none;
+    animation:sparkAnim 1s linear forwards;
+}
+
+@keyframes sparkAnim{
+    0%{
+        transform:scale(1) translate(0,0);
+        opacity:1;
+    }
+    100%{
+        transform:scale(0) translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    opacity:0.2;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{ transform:translateY(100vh); }
+    to{ transform:translateY(-120vh); }
+}

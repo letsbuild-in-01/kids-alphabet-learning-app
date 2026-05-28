@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Kids Alphabet App</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<20;i++){
+    const circle=document.createElement("div");
+    circle.classList.add("circle");
+
+    let size=Math.random()*60+20;
+    circle.style.width=size+"px";
+    circle.style.height=size+"px";
+
+    circle.style.left=Math.random()*100+"vw";
+    circle.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    circle.style.animationDuration=(Math.random()*10+10)+"s";
+
+    document.body.appendChild(circle);
+}
+</script>
+
+<div class="container">
+
+    <h1>Alphabet Learning</h1>
+
+    <div id="letter">A</div>
+
+    <div id="imageBox">
+        <img id="letterImage" src="">
+    </div>
+
+    <button class="btn newBtn" onclick="generateLetter(event)">
+        New Letter
+    </button>
+
+    <button class="btn showBtn" onclick="showImage(event)">
+        Show Image
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
